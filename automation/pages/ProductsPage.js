@@ -28,9 +28,14 @@ class ProductsPage {
         await firstProductCard.hover();
         await new Promise(r => setTimeout(r, 400)); // Overlay animasyonu (WebKit)
         await this.addToCartFromListButton.click();
-        // Modalın açılmasını bekleyip sonra "View Cart" tıklayalım.
+        // Modalın açılmasını bekleyelim. Firefox'ta tıklama overlay/reklam tarafından engellenebiliyor,
+        // bu yüzden href ile direkt navigasyon yapıyoruz (fullFlow ile aynı workaround).
         await this.viewCartLink.waitFor({ state: 'visible', timeout: 20000 });
-        await this.viewCartLink.click();
+        const href = await this.viewCartLink.getAttribute('href');
+        const targetUrl = href
+            ? new URL(href, 'https://automationexercise.com').toString()
+            : 'https://automationexercise.com/view_cart';
+        await this.page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
     }
 
     async proceedToCheckout() {
