@@ -9,6 +9,8 @@ node_modules/
 automation/tests/screenshots/
 /allure-results/
 /allure-report/
+cucumber-report.html
+bdd-message.ndjson
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/

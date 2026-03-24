@@ -9,6 +9,7 @@ AutomationExercise.com üzerinde **end-to-end (E2E)** test otomasyonu. Page Obje
 - **Playwright** – Cross-browser test otomasyonu
 - **Node.js** – Runtime ortamı
 - **Page Object Model** – Bakımı kolay, tekrar kullanılabilir test yapısı
+- **Cucumber (BDD)** – Gherkin özellik dosyaları + step definitions (aynı POM sınıflarını kullanır)
 
 ## Test Kapsamı
 
@@ -62,7 +63,17 @@ npm run test:ui
 
 # Belirli bir test dosyası
 npx playwright test automation/tests/login.spec.js
+
+# BDD: Cucumber senaryoları (Gherkin) — Chromium tek worker, .env gerekir
+npm run test:bdd
 ```
+
+### Cucumber (BDD)
+
+- **Özellik dosyaları:** `automation/bdd/features/*.feature`
+- **Adım tanımları:** `automation/bdd/step-definitions/`
+- **Playwright oturumu:** `automation/bdd/support/hooks.js` (senaryo başına tarayıcı)
+- HTML rapor örneği: `npm run test:bdd -- --format html:cucumber-report.html` → `cucumber-report.html`
 
 ## Raporlama
 
@@ -91,6 +102,10 @@ GitHub Actions ile her `push` ve `pull_request`'te otomatik test çalışır.
 
 ```
 automation/
+├── bdd/
+│   ├── features/         # Gherkin (.feature)
+│   ├── step-definitions/ # Given/When/Then
+│   └── support/          # World + Playwright hooks
 ├── config/
 │   └── env.js      # Credentials (.env'den okunur)
 ├── pages/          # Page Object sınıfları (LoginPage, ProductsPage, CheckoutPage)
