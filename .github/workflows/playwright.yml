@@ -22,6 +22,16 @@ jobs:
         fi
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Verify required secrets
+      env:
+        TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+        TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      run: |
+        if [ -z "$TEST_USER_EMAIL" ] || [ -z "$TEST_USER_PASSWORD" ]; then
+          echo "::error::GitHub Secrets eksik! TEST_USER_EMAIL ve TEST_USER_PASSWORD ekleyin: Repo > Settings > Secrets and variables > Actions"
+          exit 1
+        fi
+        echo "Credentials configured successfully"
     - name: Run Playwright tests
       env:
         TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
