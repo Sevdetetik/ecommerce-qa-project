@@ -22,6 +22,11 @@ class ProductsPage {
     }
 
     async addFirstProductToCart() {
+        // Ürün kartına hover (WebKit/Safari'de "Add to cart" butonu hover ile görünür)
+        const firstProductCard = this.page.locator('.features_items .product-image-wrapper, .single-products').first();
+        await firstProductCard.waitFor({ state: 'visible', timeout: 15000 });
+        await firstProductCard.hover();
+        await new Promise(r => setTimeout(r, 400)); // Overlay animasyonu (WebKit)
         await this.addToCartFromListButton.click();
         // Modalın açılmasını bekleyip sonra "View Cart" tıklayalım.
         await this.viewCartLink.waitFor({ state: 'visible', timeout: 20000 });
