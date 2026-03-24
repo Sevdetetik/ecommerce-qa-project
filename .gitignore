@@ -1,8 +1,14 @@
+# Environment & credentials (ASLA commit etme!)
+.env
+.env.local
 
 # Playwright
 node_modules/
 /test-results/
 /playwright-report/
+automation/tests/screenshots/
+/allure-results/
+/allure-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/

@@ -3,13 +3,25 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "node -r dotenv/config node_modules/@playwright/test/cli.js test",
+    "test:chromium": "node -r dotenv/config node_modules/@playwright/test/cli.js test --project=chromium",
+    "test:firefox": "node -r dotenv/config node_modules/@playwright/test/cli.js test --project=firefox",
+    "test:webkit": "node -r dotenv/config node_modules/@playwright/test/cli.js test --project=webkit",
+    "test:headed": "node -r dotenv/config node_modules/@playwright/test/cli.js test --headed",
+    "test:ui": "node -r dotenv/config node_modules/@playwright/test/cli.js test --ui",
+    "report:allure": "allure generate allure-results -o allure-report --clean",
+    "report:allure:open": "allure open allure-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@types/node": "^25.5.0"
+    "@types/node": "^25.5.0",
+    "allure-commandline": "^2.38.1",
+    "allure-playwright": "^3.6.0",
+    "dotenv": "^17.3.1"
   }
 }

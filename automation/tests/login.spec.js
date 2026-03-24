@@ -1,11 +1,11 @@
-// automation/tests/login.spec.js
 const { test } = require('@playwright/test');
 const { LoginPage } = require('../pages/LoginPage');
+const { testUser } = require('../config/env');
 
-test('Valid login test', async ({ page }) => {
+test('Valid login test with screenshot on failure', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
     await loginPage.goto();
-    await loginPage.login('sevdetteik@gmail.com', 'Muaysise123.');
+    await loginPage.login(testUser.email, testUser.password);
     await loginPage.verifyLoginSuccess();
 });
